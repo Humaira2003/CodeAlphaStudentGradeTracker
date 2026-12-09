@@ -1,0 +1,69 @@
+
+import java.util.Scanner;
+
+public class StudentGradeTracker {
+
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        // Number of students
+        System.out.print("Enter number of students: ");
+        int n = input.nextInt();
+
+        String[] names = new String[n];
+        double[] marks = new double[n];
+
+        // Input student details
+        for (int i = 0; i < n; i++) {
+
+            System.out.println("\nStudent " + (i + 1));
+
+            System.out.print("Enter student name: ");
+            names[i] = input.next();
+
+            System.out.print("Enter marks: ");
+            marks[i] = input.nextDouble();
+        }
+
+        // Calculate highest, lowest and total
+        double total = 0;
+        double highest = marks[0];
+        double lowest = marks[0];
+
+        for (int i = 0; i < n; i++) {
+
+            total += marks[i];
+
+            if (marks[i] > highest) {
+                highest = marks[i];
+            }
+
+            if (marks[i] < lowest) {
+                lowest = marks[i];
+            }
+        }
+
+        double average = total / n;
+
+        // Display summary report
+        System.out.println("\n===== STUDENT GRADE REPORT =====");
+
+        for (int i = 0; i < n; i++) {
+
+            System.out.println(
+                "Name: " + names[i] +
+                " | Marks: " + marks[i]
+            );
+        }
+
+        System.out.println("\n===== SUMMARY =====");
+
+        System.out.println("Total Students: " + n);
+        System.out.println("Average Marks: " + average);
+        System.out.println("Highest Marks: " + highest);
+        System.out.println("Lowest Marks: " + lowest);
+
+        input.close();
+    }
+}
